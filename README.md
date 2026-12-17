@@ -1,75 +1,51 @@
-<h1 align="center">Welcome, stranger!</h1>
-<h3 align="center">I'm Tiago, a web developer from São Paulo, Brazil</h3>
+<p align="center">
+  <a href="https://niaev.github.io">
+    <img src="assets/hero.svg" alt="niaev — Welcome, stranger! I'm Tiago, a web developer from São Paulo, Brazil" width="100%" />
+  </a>
+</p>
 
-<div align="center">
-  <img style="width: 50px;" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Bandeira_do_estado_de_S%C3%A3o_Paulo.svg/1024px-Bandeira_do_estado_de_S%C3%A3o_Paulo.svg.png">
-</div>
+### Skills & tools
 
-<h3 align="center"><a href="https://niaev.github.io" target="_blank">Check out my Portfolio!</a></h3>
+<table>
+  <tbody>
+    <tr>
+      <td width="76" align="center" valign="middle"><a href="https://niaev.github.io/#skills"><img src="assets/holo-code.svg" width="64" height="64" alt="Web development hologram" /></a></td>
+      <td valign="middle"><strong>Web development</strong><br />Python · Flask · PHP · JavaScript · Node.js · HTML · CSS · React · React Native</td>
+      <td width="76" align="center" valign="middle"><a href="https://niaev.github.io/#skills"><img src="assets/holo-database.svg" width="64" height="64" alt="Databases hologram" /></a></td>
+      <td valign="middle"><strong>Databases</strong><br />PostgreSQL · MySQL · SQL Server · Databricks · Oracle · MongoDB</td>
+    </tr>
+    <tr>
+      <td width="76" align="center" valign="middle"><a href="https://niaev.github.io/#skills"><img src="assets/holo-plot.svg" width="64" height="64" alt="Data science hologram" /></a></td>
+      <td valign="middle"><strong>Data science</strong><br />pandas · NumPy · Matplotlib · Classification &amp; regression · Model validation</td>
+      <td width="76" align="center" valign="middle"><a href="https://niaev.github.io/#skills"><img src="assets/holo-gear.svg" width="64" height="64" alt="Automation &amp; testing hologram" /></a></td>
+      <td valign="middle"><strong>Automation &amp; testing</strong><br />Python scripting · Selenium · Beautiful Soup · Unit &amp; integration tests</td>
+    </tr>
+    <tr>
+      <td width="76" align="center" valign="middle"><a href="https://niaev.github.io/#skills"><img src="assets/holo-server.svg" width="64" height="64" alt="Infrastructure hologram" /></a></td>
+      <td valign="middle"><strong>Infrastructure</strong><br />Linux · Docker · Git · AWS EC2 &amp; S3</td>
+      <td width="76" align="center" valign="middle"><a href="https://niaev.github.io/#skills"><img src="assets/holo-robot.svg" width="64" height="64" alt="AI Tools hologram" /></a></td>
+      <td valign="middle"><strong>AI Tools</strong><br />Codex · Cursor · Grok Bot · OpenBot · T3Code · Local models</td>
+    </tr>
+  </tbody>
+</table>
 
-<br>
+### Experience
 
-<div align="center" style="display: inline-block">
-  <img src="https://bellomia-readme-stats.vercel.app/api/?username=niaev&theme=tokyonight" style="width: auto; min-height: 190px; max-height: 190px; height: 190px;" />
-  <img src="https://bellomia-readme-stats.vercel.app/api/top-langs/?username=niaev&layout=compact&theme=tokyonight" style="width: auto; min-height: 190px; max-height: 190px; height: 190px;" />
-</div>
+| Period | Role |
+| :--- | :--- |
+| `2024 – now` | **Python & Data Engineering / Freelance Developer** — Process automation, database migrations, data pipelines, and freelance projects. |
+| `2021 – 2024` | **Software Engineer** — Built APIs and maintained services with Python, PHP, MySQL, data analysis, and AWS. |
+| `2019 – 2021` | **Web Development Intern** — Maintained an API and built a web app from scratch with Python, PHP, and MySQL. |
+| `2018` | **First Web Internship** — Built and updated school pages, from static HTML to dynamic PHP and Oracle pages. |
 
-<br>
+<p align="center">
+  <img height="155" src="https://bellomia-readme-stats.vercel.app/api/?username=niaev&show_icons=true&bg_color=192026&title_color=8bccf4&text_color=d1dbe1&icon_color=8bccf4&border_color=45525c" alt="GitHub Stats" />
+  <img height="155" src="https://bellomia-readme-stats.vercel.app/api/top-langs/?username=niaev&layout=compact&bg_color=192026&title_color=8bccf4&text_color=d1dbe1&border_color=45525c" alt="Top Languages" />
+</p>
 
-<div align="center">
-  <h3><img height="20" width="20" style="vertical-align: middle" src="https://cdn.svgporn.com/logos/python.svg"> Python</h3>
-  <a href="https://flask.palletsprojects.com/en/2.3.x/"><img height="30" width="30" src="https://cdn.svgporn.com/logos/flask.svg"></a>
-  <a href="https://pandas.pydata.org/"><img height="30" width="30" src="https://pandas.pydata.org/static/img/pandas_mark.svg"></a>
-  <a href="https://numpy.org/"><img height="30" width="30" src="https://cdn.svgporn.com/logos/numpy.svg"></a>
-  <a href="https://matplotlib.org/"><img height="30" width="30" src="https://cdn.svgporn.com/logos/matplotlib-icon.svg"></a>
-  <a href="https://www.rdkit.org/"><img height="30" width="30" src="https://www.rdkit.org/Images/logo.png"></a>
-  <a href="https://jupyter.org/"><img height="30" width="30" src="https://cdn.svgporn.com/logos/jupyter.svg"></a>
-  <a href="https://www.selenium.dev/"><img height="30" width="30" src="https://cdn.svgporn.com/logos/selenium.svg"></a>
-  <a href="https://pypi.org/project/beautifulsoup4/"><img height="30" src="https://apmonitor.com/dde/uploads/Main/python_beautifulsoup.png"></a>
-</div>
+<p align="center">
+  <a href="https://niaev.github.io"><img src="https://img.shields.io/badge/Portfolio-niaev.github.io-255a82?style=flat-square&labelColor=192026" alt="Portfolio" /></a>
+  <a href="mailto:tiago.neiva@tutanota.com"><img src="https://img.shields.io/badge/Email-tiago.neiva%40tutanota.com-255a82?style=flat-square&labelColor=192026" alt="Email" /></a>
+</p>
 
-<br>
-
-<div align="center">
-  <h3><img height="20" width="20" style="vertical-align: middle" src="https://cdn.svgporn.com/logos/javascript.svg"> JavaScript</h3>
-  <a href="https://nodejs.org/en"><img height="30" width="30" src="https://cdn.svgporn.com/logos/nodejs-icon.svg"></a>
-  <a href="https://www.typescriptlang.org/"><img height="30" width="30" src="https://cdn.svgporn.com/logos/typescript-icon.svg"></a>
-  <a href="https://www.prisma.io/"><img height="30" width="30" src="https://cdn.svgporn.com/logos/prisma.svg"></a>
-  <a href="https://jestjs.io/pt-BR/"><img height="30" width="30" src="https://cdn.svgporn.com/logos/jest.svg"></a>
-  <a href="https://expressjs.com/pt-br/"><img height="30" src="https://cdn.svgporn.com/logos/express.svg"></a>
-</div>
-
-<br>
-
-<div align="center">
-  <h3>Development General</h3>
-  <img height="30" width="30" src="https://cdn.svgporn.com/logos/html-5.svg">
-  <img height="30" width="30" src="https://cdn.svgporn.com/logos/css-3.svg">
-  <a href="https://www.php.net/"><img height="30" width="30" src="https://cdn.svgporn.com/logos/php.svg"></a>
-  <a href="https://www.mysql.com/"><img height="30" width="30" src="https://cdn.svgporn.com/logos/mysql-icon.svg"></a>
-  <a href="https://www.postgresql.org/"><img height="30" width="30" src="https://cdn.svgporn.com/logos/postgresql.svg"></a>
-  <a href="https://www.mongodb.com/pt-br"><img height="30" width="30" src="https://cdn.svgporn.com/logos/mongodb-icon.svg"></a>
-  <a href="https://git-scm.com/"><img height="30" width="30" src="https://cdn.svgporn.com/logos/git-icon.svg"></a>
-  <img height="30" width="30" src="https://cdn.svgporn.com/logos/bash-icon.svg">
-</div>
-
-<br>
-
-<div align="center">
-  <h3>Operating Systems</h3>
-  <img height="30" width="30" src="https://cdn.svgporn.com/logos/ubuntu.svg">
-  <img height="30" width="30" src="https://cdn.svgporn.com/logos/microsoft-windows-icon.svg">
-</div>
-
-<br>
-
-<div align="center">
-  <h3>Data Analysis</h3>
-  <a href="https://www.knime.com/"><img height="30" src="https://mahmoudelgendi.com/wp-content/uploads/2022/03/Knime-White.svg"></a>
-</div>
-
-Contact me: 
-
-[![Mail Badge](https://img.shields.io/badge/-tiago.neiva@tutanota.com-006bed?style=flat-square&link=mailto:tiago.neiva@tutanota.com)](mailto:tiago.neiva@tutanota.com)
-
-<small><sub>CHRIST SAVES</sub></small>
+<p align="center"><small><sub>CHRIST SAVES</sub></small></p>
