@@ -367,9 +367,9 @@ ${framesMarkup}
 `;
 }
 
-function optimizeSkylineWebp(rawBuf) {
-  const tmpIn = path.join(OUT_DIR, '.tmp-skyline-in.webp');
-  const tmpOut = path.join(OUT_DIR, '.tmp-skyline-out.webp');
+function optimizeHeroImageWebp(rawBuf, label = 'hero') {
+  const tmpIn = path.join(OUT_DIR, `.tmp-${label}-in.webp`);
+  const tmpOut = path.join(OUT_DIR, `.tmp-${label}-out.webp`);
   try {
     fs.writeFileSync(tmpIn, rawBuf);
     execFileSync('convert', [
@@ -388,29 +388,70 @@ function optimizeSkylineWebp(rawBuf) {
   }
 }
 
-function buildHeroSvg(engine, { skylineBuf, monoFontBuf, sansFontBuf }) {
+function buildHeroSvg(engine, {
+  bgBuf,
+  monoFontBuf,
+  sansFontBuf,
+  shapeName = 'jequitiba',
+  shapeScale = 1.88,
+  channelTag = 'CH 01 · SP',
+  signal = 'beacon',
+  ariaLabel = "niaev — Tiago, web developer from São Paulo, Brazil"
+}) {
   const styles = createStyleRegistry();
   const frames = 36;
   const duration = 5.0;
   const holdPct = ((100 / frames) + 0.05).toFixed(3);
 
-  const jequitibaFrames = renderSpinFrames(engine, styles, 'jequitiba', {
+  const holoFrames = renderSpinFrames(engine, styles, shapeName, {
     size: 90,
-    scale: 1.88,
+    scale: shapeScale,
     frames,
     duration,
     vhs: false
   });
 
-  const skylineB64 = skylineBuf.toString('base64');
+  const bgB64 = bgBuf.toString('base64');
   const monoB64 = monoFontBuf.toString('base64');
   const sansB64 = sansFontBuf.toString('base64');
 
-  // Beacon coordinates from niaev.github.io/public/css/site.css: left 71.94%, top 9.7%
+  // Anchor coordinates from niaev.github.io/public/css/site.css
   const beaconX = (900 * 0.7194).toFixed(1);
   const beaconY = (360 * 0.097).toFixed(1);
+  const moonX = (900 * 0.8041).toFixed(1);
+  const moonY = (360 * 0.1791).toFixed(1);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-label="niaev — Tiago, web developer from São Paulo, Brazil">
+  const signalDefs = signal === 'moon'
+    ? `  <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#e3f4ff" stop-opacity=".42"/>
+    <stop offset="55%" stop-color="#8bccf4" stop-opacity=".18"/>
+    <stop offset="100%" stop-color="#8bccf4" stop-opacity="0"/>
+  </radialGradient>`
+    : `  <radialGradient id="beaconGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ff9583" stop-opacity=".95"/>
+    <stop offset="45%" stop-color="#ff6b57" stop-opacity=".45"/>
+    <stop offset="100%" stop-color="#ff6b57" stop-opacity="0"/>
+  </radialGradient>`;
+
+  const signalCss = signal === 'moon'
+    ? `.moon-glow{animation:pulse 3.6s ease-in-out infinite}.moon-ring{fill:none;stroke:#c5e8ff;stroke-width:1.1;transform-box:fill-box;transform-origin:center;animation:signal 4s ease-out infinite}@keyframes signal{0%{transform:scale(.62);opacity:.72}70%{transform:scale(1.18);opacity:0}100%{transform:scale(1.18);opacity:0}}`
+    : `.beacon{animation:pulse 2.6s ease-in-out infinite}`;
+
+  const signalReducedCss = signal === 'moon'
+    ? `.cursor,.moon-glow,.moon-ring{animation:none;opacity:.55}`
+    : `.cursor,.beacon{animation:none;opacity:1}`;
+
+  const signalMarkup = signal === 'moon'
+    ? `  <g>
+    <circle class="moon-glow" cx="${moonX}" cy="${moonY}" r="28" fill="url(#moonGlow)"/>
+    <circle class="moon-ring" cx="${moonX}" cy="${moonY}" r="23"/>
+  </g>`
+    : `  <g class="beacon">
+    <circle cx="${beaconX}" cy="${beaconY}" r="12" fill="url(#beaconGlow)"/>
+    <circle cx="${beaconX}" cy="${beaconY}" r="2.2" fill="#ffb3a6"/>
+  </g>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="900" height="360" role="img" aria-label="${ariaLabel}">
 <defs>
   <clipPath id="panelClip">
     <rect x="0" y="0" width="900" height="360" rx="8"/>
@@ -430,11 +471,7 @@ function buildHeroSvg(engine, { skylineBuf, monoFontBuf, sansFontBuf }) {
     <stop offset="52%" stop-color="#091722" stop-opacity=".76"/>
     <stop offset="86%" stop-color="#091722" stop-opacity="0"/>
   </radialGradient>
-  <radialGradient id="beaconGlow" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#ff9583" stop-opacity=".95"/>
-    <stop offset="45%" stop-color="#ff6b57" stop-opacity=".45"/>
-    <stop offset="100%" stop-color="#ff6b57" stop-opacity="0"/>
-  </radialGradient>
+${signalDefs}
   <pattern id="crt" width="4" height="3" patternUnits="userSpaceOnUse">
     <rect y="2" width="4" height="1" fill="#060b10" fill-opacity=".22"/>
   </pattern>
@@ -447,27 +484,24 @@ function buildHeroSvg(engine, { skylineBuf, monoFontBuf, sansFontBuf }) {
     .bio-strong{font-weight:600;fill:#f8f9fa}
     .tag{font:500 11.5px/1 "IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;fill:#8bccf4;letter-spacing:1.2px}
     .cursor{fill:#8bccf4;animation:blink 1.15s steps(1,end) infinite}
-    .beacon{animation:pulse 2.6s ease-in-out infinite}
+    ${signalCss}
     .f{opacity:0;animation:spin ${duration}s steps(1,end) infinite}
     @keyframes spin{0%{opacity:1}${holdPct}%{opacity:0}100%{opacity:0}}
     @keyframes blink{0%,54%{opacity:1}55%,100%{opacity:0}}
     @keyframes pulse{0%,100%{opacity:.28}50%{opacity:.95}}
     ${styles.toCss()}
-    @media (prefers-reduced-motion:reduce){.f{animation:none;opacity:0}#f0{opacity:1}.cursor,.beacon{animation:none;opacity:1}}
+    @media (prefers-reduced-motion:reduce){.f{animation:none;opacity:0}#f0{opacity:1}${signalReducedCss}}
   </style>
 </defs>
 
 <g clip-path="url(#panelClip)">
   <rect width="900" height="360" fill="#151c22"/>
-  <image href="data:image/webp;base64,${skylineB64}" x="0" y="0" width="900" height="360" preserveAspectRatio="xMidYMid slice"/>
+  <image href="data:image/webp;base64,${bgB64}" x="0" y="0" width="900" height="360" preserveAspectRatio="xMidYMid slice"/>
   <rect width="900" height="360" fill="url(#fadeX)"/>
   <rect width="900" height="360" fill="url(#fadeY)"/>
   <rect width="900" height="360" fill="url(#crt)"/>
 
-  <g class="beacon">
-    <circle cx="${beaconX}" cy="${beaconY}" r="12" fill="url(#beaconGlow)"/>
-    <circle cx="${beaconX}" cy="${beaconY}" r="2.2" fill="#ffb3a6"/>
-  </g>
+${signalMarkup}
 
   <text x="54" y="106" class="prompt">&gt;  WELCOME, STRANGER!</text>
   <text x="50" y="192" class="title">niaev</text>
@@ -484,9 +518,9 @@ function buildHeroSvg(engine, { skylineBuf, monoFontBuf, sansFontBuf }) {
     <circle cx="62" cy="62" r="64" fill="url(#haloBg)"/>
     <circle cx="62" cy="62" r="55" fill="none" stroke="#8bccf4" stroke-opacity=".34" stroke-dasharray="4 4"/>
     <g transform="translate(8 8) scale(1.2)">
-${jequitibaFrames}
+${holoFrames}
     </g>
-    <text x="62" y="138" text-anchor="middle" class="tag" fill-opacity=".75">CH 01 · SP</text>
+    <text x="62" y="138" text-anchor="middle" class="tag" fill-opacity=".75">${channelTag}</text>
   </g>
 </g>
 
@@ -499,20 +533,45 @@ async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
   console.log('Loading niaev.github.io assets...');
-  const [hologramsSrcBuf, skylineRawBuf, monoFontBuf, sansFontBuf] = await Promise.all([
+  const [hologramsSrcBuf, skylineRawBuf, cantareiraRawBuf, monoFontBuf, sansFontBuf] = await Promise.all([
     loadAsset('public/js/holograms.js', ['holograms.js']),
     loadAsset('public/img/skyline.webp', ['skyline.webp']),
+    loadAsset('public/img/cantareira.webp', ['cantareira.webp']),
     loadAsset('public/fonts/ibm-plex-mono-latin-500-normal.woff2', ['ibm-plex-mono-500.woff2']),
     loadAsset('public/fonts/space-grotesk-latin-wght-normal.woff2', ['space-grotesk.woff2'])
   ]);
 
   const engine = loadHologramsEngine(hologramsSrcBuf.toString('utf8'));
-  const skylineBuf = optimizeSkylineWebp(skylineRawBuf);
+  const skylineBuf = optimizeHeroImageWebp(skylineRawBuf, 'skyline');
+  const cantareiraBuf = optimizeHeroImageWebp(cantareiraRawBuf, 'cantareira');
 
-  const heroSvg = buildHeroSvg(engine, { skylineBuf, monoFontBuf, sansFontBuf });
+  const heroSvg = buildHeroSvg(engine, {
+    bgBuf: skylineBuf,
+    monoFontBuf,
+    sansFontBuf,
+    shapeName: 'jequitiba',
+    shapeScale: 1.88,
+    channelTag: 'CH 01 · SP',
+    signal: 'beacon',
+    ariaLabel: "niaev — Tiago, web developer from São Paulo, Brazil (CH 01 · São Paulo)"
+  });
   const heroPath = path.join(OUT_DIR, 'hero.svg');
   fs.writeFileSync(heroPath, heroSvg, 'utf8');
   console.log(`Wrote ${path.relative(ROOT, heroPath)} (${(Buffer.byteLength(heroSvg) / 1024).toFixed(1)} KB)`);
+
+  const heroCh02Svg = buildHeroSvg(engine, {
+    bgBuf: cantareiraBuf,
+    monoFontBuf,
+    sansFontBuf,
+    shapeName: 'araucaria',
+    shapeScale: 1.82,
+    channelTag: 'CH 02 · CANTAREIRA',
+    signal: 'moon',
+    ariaLabel: "niaev — Tiago, web developer from São Paulo, Brazil (CH 02 · Cantareira)"
+  });
+  const heroCh02Path = path.join(OUT_DIR, 'hero-ch02.svg');
+  fs.writeFileSync(heroCh02Path, heroCh02Svg, 'utf8');
+  console.log(`Wrote ${path.relative(ROOT, heroCh02Path)} (${(Buffer.byteLength(heroCh02Svg) / 1024).toFixed(1)} KB)`);
 
   for (const cfg of SKILL_SHAPES) {
     const svg = buildSkillTileSvg(engine, cfg);
